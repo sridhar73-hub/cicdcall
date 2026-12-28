@@ -16,6 +16,8 @@ steps:
   displayName: 'Run Testsigma shell script'
   inputs:
     filePath: './runscript.sh'
+  env:
+    TESTSIGMA_API_KEY: $(TESTSIGMA_API_KEY)
 
 # DEBUG: find where the JUnit report actually got written
 - script: |

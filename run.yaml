@@ -10,6 +10,8 @@ steps:  # Add 'steps' to define the sequence of tasks.
 - task: Bash@3
   inputs:
     filePath: './myscriptci.sh'
+  env:
+    TESTSIGMA_API_KEY: $(TESTSIGMA_API_KEY)
 
 # Publish test results
 - task: PublishTestResults@2

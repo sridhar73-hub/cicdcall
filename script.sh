@@ -20,7 +20,7 @@
 # For example, we are using $(date +"%Y%m%d%H%M") to use current date and time as build number.
 #
 #********START USER_INPUTS*********
-TESTSIGMA_API_KEY=eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJjYTQxNGNiMi1jNWI3LTQ4MWMtYmYxMC1lZDYxMjg4YTEzNzUiLCJkb21haW4iOiJxYXRlYW10ZXN0aW5nZTJlLmNvbSIsInRlbmFudElkIjozNDQ4OSwiaXNJZGxlVGltZW91dENvbmZpZ3VyZWQiOmZhbHNlfQ.xrg7YV_AxYP30BLeWQiRREjQvXLxBKeDbZyWXFabC3Lkd5tLMsyGMQ2zC1rgxSrPZFEKAO2stVGuCkPh7dCLWA
+TESTSIGMA_API_KEY="${TESTSIGMA_API_KEY:-}"
 TESTSIGMA_TEST_PLAN_ID=6600
 MAX_WAIT_TIME_FOR_SCRIPT_TO_EXIT=1
 JUNIT_REPORT_FILE_PATH=./junit-report.xml
@@ -79,6 +79,11 @@ for i in "$@"
     ;;
   esac
 done
+
+if [ -z "$TESTSIGMA_API_KEY" ]; then
+  echo "TESTSIGMA_API_KEY is not set. Set it as an environment variable or pass --apikey=<key>." >&2
+  exit 1
+fi
  
 get_status(){
   RUN_RESPONSE=$(curl -H "Authorization:Bearer $TESTSIGMA_API_KEY" \

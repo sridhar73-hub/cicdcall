@@ -20,7 +20,7 @@
 # For example, we are using $(date +"%Y%m%d%H%M") to use current data and time as build number.
 #
 #********START USER_INPUTS*********
-TESTSIGMA_API_KEY=eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJjYTQxNGNiMi1jNWI3LTQ4MWMtYmYxMC1lZDYxMjg4YTEzNzUiLCJkb21haW4iOiJxYXRlYW10ZXN0aW5nZTJlLmNvbSIsInRlbmFudElkIjozNDQ4OX0.xzrFwAsRbaOqwUkV2BiWj02oImYC3EcazjXmbk0Ms9GFF8LZzveIqITF4DNE-cNW0zTgbPHUTRJWk0vmEfSFDw
+TESTSIGMA_API_KEY="${TESTSIGMA_API_KEY:-}"
 TESTSIGMA_TEST_PLAN_ID=5645
 MAX_WAIT_TIME_FOR_SCRIPT_TO_EXIT=1
 JUNIT_REPORT_FILE_PATH=./junit-report-$(date +"%Y%m%d%H%M").xml
@@ -76,8 +76,8 @@ for i in "$@"
     echo " [-d | --runtimedata] = <OPTIONAL COMMA SEPARATED KEY VALUE PAIRS>"
     echo " [-b | --buildno] = <BUILD_NO_IF_ANY>"
  
-    printf "Example:\n bash testsigma_cicd.sh --apikey=YSWfniLEWYK7aLrS-FhYUD1kO0MQu9renQ0p-oyCXMlQ --testplanid=230 --maxtimeinmins=180 --reportfilepath=./junit-report.xml \n\n"
-    printf "With Runtimedata parameters:\n bash testsigma_cicd.sh --apikey=YSWfniLEWYK7aLrS-FhYUD1kO0MQu9renQ0p-oyCXMlQ --testplanid=230 --maxtimeinmins=180
+    printf "Example:\n bash testsigma_cicd.sh --apikey=<TESTSIGMA_API_KEY> --testplanid=230 --maxtimeinmins=180 --reportfilepath=./junit-report.xml \n\n"
+    printf "With Runtimedata parameters:\n bash testsigma_cicd.sh --apikey=<TESTSIGMA_API_KEY> --testplanid=230 --maxtimeinmins=180
     --reportfilepath=./junit-report.xml --runtimedata=\"buildurl=http://test1.url.com,data1=testdata\" --buildno=773\n\n"
  
     shift
@@ -85,6 +85,11 @@ for i in "$@"
     ;;
   esac
 done
+
+if [ -z "$TESTSIGMA_API_KEY" ]; then
+  echo "TESTSIGMA_API_KEY is not set. Set it as an environment variable or pass --apikey=<key>." >&2
+  exit 1
+fi
  
 get_status(){
   # Old method

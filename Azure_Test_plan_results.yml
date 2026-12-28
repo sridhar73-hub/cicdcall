@@ -29,6 +29,8 @@ steps:
   displayName: 'Run Testsigma shell script'
   inputs:
     filePath: './runscript.sh'
+  env:
+    TESTSIGMA_API_KEY: $(TESTSIGMA_API_KEY)
 
 # Locate the JUnit report wherever it landed, and export its path
 # so later steps don't have to guess
